@@ -1,0 +1,1893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shree Shyam Aesthetic Care — Dental · Skin · Hair Clinic, Indore</title>
+<meta name="description" content="Shree Shyam Aesthetic Care — Premium dental, skin & hair clinic in Indore. Advanced cosmetic dentistry, laser skin treatments & hair restoration. 4.9★ rated.">
+
+<!-- General Sans via Fontshare CDN -->
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@200,300,400,500,600,700&display=swap" rel="stylesheet">
+
+<style>
+/* ─── DESIGN TOKENS ─── */
+:root {
+  --canvas:    #F7F5F2;
+  --ink:       #0F0F0F;
+  --ink-60:    rgba(15,15,15,.56);
+  --ink-30:    rgba(15,15,15,.26);
+  --dark:      #0C1017;
+  --accent:    #7C5CBF;
+  --accent-2:  #B89CE0;
+  --micro:     #C4B8E0;
+  --border:    #E8E3EF;
+  --white:     #FFFFFF;
+  --glass-bg:  rgba(124,92,191,.07);
+  --glass-border: rgba(124,92,191,.18);
+
+  --ff: 'General Sans', system-ui, sans-serif;
+  --r: 14px;
+  --pad-x: clamp(22px,6vw,84px);
+  --pad-y: clamp(88px,11vw,144px);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { font-size:16px; scroll-behavior:smooth; }
+body {
+  font-family: var(--ff);
+  background: var(--canvas);
+  color: var(--ink);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-weight: 300;
+  letter-spacing: 0.01em;
+}
+
+/* subtle grain overlay */
+body::after {
+  content:'';
+  position:fixed; inset:0; z-index:9998;
+  pointer-events:none; opacity:.016;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+a { text-decoration:none; color:inherit; }
+img { display:block; max-width:100%; }
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width:2px; }
+::-webkit-scrollbar-track { background: var(--canvas); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius:4px; }
+
+/* ─── GLASSMORPHISM NAV ─── */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:500;
+  display:flex; align-items:center; justify-content:space-between;
+  padding: 20px var(--pad-x);
+  transition: padding .4s, background .4s, backdrop-filter .4s, border-color .4s;
+  border-bottom: 1px solid transparent;
+}
+nav.scrolled {
+  padding: 12px var(--pad-x);
+  background: rgba(255,255,255,.72);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border-bottom-color: var(--glass-border);
+}
+
+.nav-logo {
+  display:flex; align-items:center; gap:12px;
+  text-decoration:none;
+  line-height: 1;
+  color: var(--white);
+  transition: color .3s;
+}
+nav.scrolled .nav-logo { color: var(--ink); }
+.nav-logo img {
+  height: 44px;
+  width: auto;
+  border-radius: 8px;
+  object-fit: contain;
+  flex-shrink:0;
+}
+.nav-logo-text {
+  display:flex; flex-direction:column; gap:2px;
+}
+.nav-logo-name {
+  font-size: clamp(.82rem,1.8vw,1rem);
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--white);
+  transition: color .3s;
+  line-height:1.1;
+}
+nav.scrolled .nav-logo-name { color: var(--ink); }
+.nav-logo-tagline {
+  font-size: .54rem;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color: var(--accent-2);
+  font-weight:400;
+  line-height:1;
+}
+
+.nav-right { display:flex; gap:10px; align-items:center; }
+
+.nav-call {
+  font-size:.63rem; letter-spacing:.14em; text-transform:uppercase;
+  font-weight:500; color:rgba(255,255,255,.6);
+  padding:9px 18px;
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:40px;
+  transition:all .25s;
+}
+nav.scrolled .nav-call { color:var(--ink-60); border-color:var(--border); }
+.nav-call:hover { border-color:var(--accent); color:var(--accent) !important; }
+
+.nav-book {
+  font-size:.63rem; letter-spacing:.16em; text-transform:uppercase;
+  font-weight:600; color:var(--white);
+  padding:10px 24px;
+  background:var(--accent);
+  border-radius:40px;
+  transition:all .25s;
+}
+.nav-book:hover { background:#6548aa; transform:translateY(-1px); box-shadow:0 10px 28px rgba(124,92,191,.32); }
+
+/* ─── HERO ─── */
+.hero {
+  position:relative;
+  min-height:100svh;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  overflow:hidden;
+}
+
+.hero-bg {
+  position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 70% 80% at 75% 40%, rgba(124,92,191,.18) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 20% 80%, rgba(184,156,224,.12) 0%, transparent 55%),
+    linear-gradient(135deg, #0C1017 0%, #141824 40%, #1a1430 100%);
+}
+
+.hero-orb {
+  position:absolute;
+  right:clamp(5%,12vw,14%);
+  top:8%;
+  width:clamp(300px,50vw,640px);
+  height:clamp(300px,50vw,640px);
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(124,92,191,.22) 0%, rgba(124,92,191,.08) 45%, transparent 70%);
+  pointer-events:none;
+  animation: orbPulse 6s ease-in-out infinite;
+}
+@keyframes orbPulse {
+  0%,100% { transform:scale(1); opacity:.8; }
+  50% { transform:scale(1.05); opacity:1; }
+}
+
+.hero-overlay {
+  position:absolute; inset:0;
+  background:linear-gradient(
+    155deg,
+    rgba(12,16,23,.92) 0%,
+    rgba(12,16,23,.68) 40%,
+    rgba(12,16,23,.22) 80%,
+    rgba(12,16,23,.08) 100%
+  );
+}
+
+.hero-line {
+  position:absolute;
+  left:var(--pad-x);
+  top:0; bottom:0;
+  width:1px;
+  background:linear-gradient(to bottom, transparent 0%, rgba(124,92,191,.22) 30%, rgba(124,92,191,.22) 70%, transparent 100%);
+  z-index:2;
+  pointer-events:none;
+}
+
+/* uploaded hair+skin image — top right, small layered */
+.hero-img-upload {
+  position:absolute;
+  left:var(--pad-x);
+  top:clamp(90px,13vw,130px);
+  width:clamp(180px,24vw,300px);
+  height:clamp(120px,16vw,200px);
+  border-radius: 16px;
+  overflow:hidden;
+  opacity:.78;
+  box-shadow: 0 20px 60px rgba(0,0,0,.5), 0 0 0 1px rgba(124,92,191,.2);
+  z-index:3;
+}
+.hero-img-upload img {
+  width:100%; height:100%;
+  object-fit:cover;
+  filter: brightness(0.9) saturate(0.8);
+}
+
+/* old floating clinic images */
+.hero-img-dental {
+  position:absolute;
+  right:clamp(2%,6vw,7%);
+  top:30%;
+  width:clamp(200px,30vw,380px);
+  height:clamp(240px,38vw,480px);
+  border-radius:120px 120px 80px 80px;
+  overflow:hidden;
+  opacity:.88;
+  box-shadow: 0 40px 100px rgba(0,0,0,.5), 0 0 0 1px rgba(124,92,191,.2);
+  z-index:3;
+}
+.hero-img-dental img {
+  width:100%; height:100%;
+  object-fit:cover;
+  filter: brightness(0.9) saturate(0.85);
+}
+.hero-img-skin {
+  position:absolute;
+  right:clamp(24%,32vw,36%);
+  top:38%;
+  width:clamp(140px,18vw,240px);
+  height:clamp(170px,22vw,300px);
+  border-radius:80px;
+  overflow:hidden;
+  opacity:.7;
+  box-shadow: 0 24px 60px rgba(0,0,0,.4);
+  z-index:3;
+}
+.hero-img-skin img {
+  width:100%; height:100%;
+  object-fit:cover;
+  filter: brightness(0.85) saturate(0.8);
+}
+
+.hero-content {
+  position:relative; z-index:2;
+  padding: 0 var(--pad-x) clamp(64px,8vw,96px);
+  padding-left: calc(var(--pad-x) + 28px);
+  max-width: 780px;
+}
+
+.hero-eyebrow {
+  display:inline-flex; align-items:center; gap:14px;
+  font-size:.7rem; letter-spacing:.4em; text-transform:uppercase;
+  color:var(--accent-2); font-weight:500;
+  margin-bottom:28px;
+}
+#typedText::after {
+  content:'|';
+  animation: blink .7s step-end infinite;
+  color:var(--accent-2);
+}
+@keyframes blink { 50% { opacity:0; } }
+.hero-eyebrow::before {
+  content:'';
+  width:28px; height:1px;
+  background:var(--accent-2);
+}
+
+.hero-h1 {
+  font-size:clamp(2.6rem,8.5vw,7rem);
+  font-weight:700;
+  line-height:1.0;
+  color:var(--white);
+  letter-spacing:-.03em;
+  margin-bottom:24px;
+  overflow:hidden;
+}
+.hero-h1 .word { display:inline-block; overflow:hidden; vertical-align:bottom; }
+.hero-h1 .word .char { display:inline-block; transform:translateY(110%); will-change:transform; }
+.hero-h1 em { font-style:normal; font-weight:200; color:rgba(255,255,255,.46); }
+
+.hero-tagline {
+  font-size:clamp(.72rem,1.3vw,.85rem);
+  font-weight:400;
+  color:var(--accent-2);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  margin-bottom:18px;
+  line-height:1.6;
+  max-width:500px;
+  font-style:italic;
+}
+.hero-tagline em { font-style:normal; font-weight:600; color:var(--white); font-style:italic; }
+
+.hero-sub {
+  font-size:clamp(.88rem,1.7vw,1rem);
+  line-height:2;
+  color:rgba(255,255,255,.44);
+  max-width:420px;
+  margin-bottom:48px;
+  font-weight:300;
+  letter-spacing:.02em;
+}
+
+.hero-cta {
+  display:flex; gap:12px; flex-wrap:wrap; align-items:center;
+}
+
+/* service pills strip */
+.hero-pills {
+  position:absolute;
+  bottom:clamp(64px,8vw,96px);
+  right:var(--pad-x);
+  z-index:2;
+  display:flex; flex-direction:column; gap:10px;
+}
+.hero-pill {
+  display:flex; align-items:center; gap:12px;
+  padding:12px 18px;
+  background:rgba(255,255,255,.055);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:50px;
+  font-size:.62rem; letter-spacing:.18em; text-transform:uppercase;
+  color:rgba(255,255,255,.6); font-weight:500;
+}
+.hero-pill .pill-dot {
+  width:6px; height:6px;
+  border-radius:50%;
+  background:var(--accent-2);
+  flex-shrink:0;
+}
+
+/* rating glass card */
+.hero-rating {
+  position:absolute;
+  bottom:clamp(64px,8vw,96px);
+  left:calc(var(--pad-x) + 28px);
+  z-index:2;
+  background:rgba(255,255,255,.06);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,.08);
+  padding:18px 24px;
+  border-radius:var(--r);
+  text-align:center;
+}
+.hero-rating-num {
+  font-size:2.6rem; font-weight:700;
+  color:var(--white); line-height:1;
+}
+.hero-rating-stars {
+  color:var(--accent-2); font-size:.78rem;
+  margin:6px 0 4px;
+  letter-spacing:3px;
+}
+.hero-rating-sub {
+  font-size:.58rem; letter-spacing:.22em; text-transform:uppercase;
+  color:rgba(255,255,255,.32); font-weight:400;
+}
+
+/* ─── CTA BUTTONS ─── */
+.btn-primary {
+  padding:14px 36px;
+  background:var(--accent);
+  color:var(--white);
+  border-radius:40px;
+  font-size:.67rem; font-weight:600;
+  letter-spacing:.18em; text-transform:uppercase;
+  transition:all .3s cubic-bezier(.23,1,.32,1);
+  border:none; cursor:pointer;
+  display:inline-flex; align-items:center; gap:9px;
+}
+.btn-primary:hover { background:#6548aa; transform:translateY(-2px); box-shadow:0 14px 36px rgba(124,92,191,.3); }
+
+.btn-ghost {
+  padding:13px 28px;
+  border:1px solid rgba(255,255,255,.2);
+  color:rgba(255,255,255,.6);
+  border-radius:40px;
+  font-size:.67rem; font-weight:400;
+  letter-spacing:.12em; text-transform:uppercase;
+  transition:all .25s;
+  display:inline-flex; align-items:center; gap:9px;
+}
+.btn-ghost:hover { border-color:var(--accent-2); color:var(--accent-2); }
+
+.btn-ghost-dark {
+  padding:13px 28px;
+  border:1px solid var(--border);
+  color:var(--ink-60);
+  border-radius:40px;
+  font-size:.67rem; font-weight:400;
+  letter-spacing:.12em; text-transform:uppercase;
+  transition:all .25s;
+  display:inline-flex; align-items:center; gap:9px;
+}
+.btn-ghost-dark:hover { border-color:var(--accent); color:var(--accent); }
+
+/* ─── MARQUEE STRIP ─── */
+.marquee-strip {
+  background:var(--dark);
+  padding:22px 0;
+  display:flex;
+  overflow:hidden;
+  border-top:1px solid rgba(124,92,191,.1);
+  border-bottom:1px solid rgba(124,92,191,.1);
+  gap:0;
+}
+.marquee-track {
+  display:flex; gap:60px;
+  white-space:nowrap;
+  animation: marqueeScroll 22s linear infinite;
+  flex-shrink:0;
+}
+.marquee-track:nth-child(2) { animation-delay:-11s; }
+@keyframes marqueeScroll {
+  from { transform:translateX(0); }
+  to   { transform:translateX(-50%); }
+}
+.marquee-item {
+  display:flex; align-items:center; gap:16px;
+  font-size:.62rem; letter-spacing:.36em; text-transform:uppercase;
+  color:rgba(255,255,255,.24); font-weight:500;
+  flex-shrink:0;
+}
+.marquee-item .m-sep {
+  width:4px; height:4px;
+  border-radius:50%;
+  background:var(--accent);
+  opacity:.5;
+}
+
+/* ─── STATS BAR ─── */
+.stats-bar {
+  background:var(--dark);
+  padding: 52px var(--pad-x);
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:1px;
+  border-bottom:1px solid rgba(255,255,255,.04);
+}
+.stat {
+  padding:0 32px;
+  border-right:1px solid rgba(255,255,255,.05);
+}
+.stat:first-child { padding-left:0; }
+.stat:last-child  { border-right:none; }
+.stat-n {
+  font-size:clamp(2.2rem,4.5vw,3.8rem);
+  font-weight:700; color:var(--accent-2);
+  line-height:1; display:block;
+  margin-bottom:10px; letter-spacing:-.03em;
+}
+.stat-n .star { font-size:clamp(.8rem,1.6vw,1.2rem); color:var(--accent-2); opacity:.55; font-weight:400; }
+.stat-l {
+  font-size:.62rem; letter-spacing:.28em; text-transform:uppercase;
+  color:rgba(255,255,255,.28); font-weight:500;
+}
+
+/* ─── SECTION BASE ─── */
+.section { padding:var(--pad-y) var(--pad-x); }
+.section-dark { background:var(--dark); }
+.section-alt  { background:var(--white); }
+
+.label-tag {
+  display:inline-flex; align-items:center; gap:10px;
+  font-size:.6rem; letter-spacing:.4em; text-transform:uppercase;
+  color:var(--accent); font-weight:600;
+  margin-bottom:18px;
+}
+.label-tag::before { content:''; width:24px; height:1px; background:var(--accent); }
+.label-tag.white { color:var(--accent-2); }
+.label-tag.white::before { background:var(--accent-2); }
+
+.heading-xl {
+  font-size:clamp(2.2rem,5.5vw,4.6rem);
+  line-height:1.04; letter-spacing:-.025em;
+  color:var(--ink); margin-bottom:18px;
+}
+.heading-xl .hw-bold { font-weight:700; }
+.heading-xl .hw-light { font-weight:200; }
+.heading-xl.white { color:var(--white); }
+
+.body-text {
+  font-size:.94rem; line-height:2.05;
+  color:var(--ink-60); font-weight:300;
+  max-width:480px; letter-spacing:.012em;
+}
+.body-text.white { color:rgba(255,255,255,.36); }
+
+/* ─── ABOUT SECTION ─── */
+.about-layout {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:80px; align-items:center;
+}
+.about-media {
+  position:relative;
+  border-radius: 24px;
+  overflow:hidden;
+  aspect-ratio:4/5;
+}
+.about-media img {
+  width:100%; height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+.about-badge {
+  position:absolute;
+  bottom:24px; right:24px;
+  background:rgba(255,255,255,.08);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:12px;
+  padding:16px 20px;
+  text-align:center;
+}
+.about-badge-n {
+  font-size:2rem; font-weight:700;
+  color:var(--white); line-height:1;
+}
+.about-badge-l {
+  font-size:.56rem; letter-spacing:.28em; text-transform:uppercase;
+  color:rgba(255,255,255,.42); font-weight:400; margin-top:4px;
+}
+
+.about-content { max-width:500px; }
+.about-content .heading-xl { margin-bottom:22px; }
+.about-content .body-text { margin-bottom:36px; }
+
+.doctor-card {
+  margin-top: 28px;
+  padding: 20px 24px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.doctor-card img {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.doctor-info strong {
+  font-size: 1rem; font-weight: 600; color: var(--ink);
+  display: block; letter-spacing: -.01em;
+}
+.doctor-info span {
+  font-size: .78rem; color: var(--ink-60); font-weight: 300;
+  letter-spacing: .01em;
+}
+
+.timing-list {
+  display:flex; flex-direction:column; gap:0;
+  margin-top:32px;
+}
+.timing-row {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:13px 0;
+  border-bottom:1px solid var(--border);
+  transition:padding-left .25s;
+  cursor:default;
+}
+.timing-row:first-child { border-top:1px solid var(--border); }
+.timing-row:hover { padding-left:5px; }
+.timing-day {
+  font-size:.88rem; font-weight:400;
+  color:var(--ink); letter-spacing:.01em;
+  display:flex; align-items:center; gap:10px;
+}
+.timing-dot {
+  width:4px; height:4px;
+  border-radius:50%;
+  background:var(--accent);
+  flex-shrink:0;
+}
+.timing-time {
+  font-size:.78rem; color:var(--ink-60); font-weight:300;
+  letter-spacing:.01em; text-align:right;
+}
+
+/* ─── WHY CHOOSE US ─── */
+.why-intro { max-width:560px; margin-bottom:64px; }
+.why-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1px;
+  background:var(--border);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  overflow:hidden;
+}
+.why-card {
+  background:var(--white);
+  padding:clamp(24px,3vw,40px) clamp(20px,2.5vw,36px);
+  transition:background .3s;
+  display:flex; gap:20px; align-items:flex-start;
+  position:relative; overflow:hidden;
+}
+.why-card::after {
+  content:'';
+  position:absolute; left:0; top:0; bottom:0;
+  width:2px; background:var(--accent);
+  transform:scaleY(0); transform-origin:bottom;
+  transition:transform .4s cubic-bezier(.23,1,.32,1);
+}
+.why-card:hover { background:#faf9fd; }
+.why-card:hover::after { transform:scaleY(1); }
+
+.why-icon {
+  width:34px; height:34px; flex-shrink:0;
+  margin-top:3px; opacity:.46;
+  transition:opacity .3s;
+}
+.why-card:hover .why-icon { opacity:1; }
+.why-icon svg {
+  width:100%; height:100%;
+  stroke:var(--accent); fill:none;
+  stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round;
+}
+.why-text h3 {
+  font-size:1rem; font-weight:600;
+  color:var(--ink); margin-bottom:7px; line-height:1.25;
+  letter-spacing:-.01em;
+}
+.why-text p {
+  font-size:.85rem; line-height:1.88;
+  color:var(--ink-60); font-weight:300; letter-spacing:.01em;
+}
+
+/* ─── SERVICES GRID ─── */
+.services-section { background:var(--dark); padding:var(--pad-y) var(--pad-x); }
+.services-intro { max-width:560px; margin-bottom:64px; }
+
+.services-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+
+.srv-card {
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:var(--r);
+  padding:clamp(24px,3vw,40px) clamp(20px,2.5vw,36px);
+  transition:background .35s, border-color .35s, transform .35s;
+  position:relative; overflow:hidden;
+  cursor:default;
+}
+.srv-card::before {
+  content:'';
+  position:absolute; inset:0;
+  background:linear-gradient(135deg, rgba(124,92,191,.1) 0%, transparent 60%);
+  opacity:0; transition:opacity .4s;
+}
+.srv-card:hover {
+  background:rgba(124,92,191,.08);
+  border-color:rgba(124,92,191,.28);
+  transform:translateY(-3px);
+}
+.srv-card:hover::before { opacity:1; }
+
+.srv-category {
+  font-size:.58rem; letter-spacing:.36em; text-transform:uppercase;
+  color:var(--accent-2); font-weight:600;
+  margin-bottom:16px; display:flex; align-items:center; gap:8px;
+}
+.srv-category::before {
+  content:''; width:18px; height:1px; background:var(--accent-2);
+}
+
+.srv-icon {
+  width:40px; height:40px;
+  margin-bottom:20px;
+  opacity:.6;
+  transition:opacity .3s;
+}
+.srv-card:hover .srv-icon { opacity:1; }
+.srv-icon svg {
+  width:100%; height:100%;
+  stroke:var(--accent-2); fill:none;
+  stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round;
+}
+
+.srv-name {
+  font-size:1.05rem; font-weight:600;
+  color:var(--white); margin-bottom:10px;
+  line-height:1.25; letter-spacing:-.01em;
+}
+.srv-desc {
+  font-size:.82rem; line-height:1.9;
+  color:rgba(255,255,255,.3); font-weight:300;
+  letter-spacing:.01em;
+}
+
+.srv-arrow {
+  position:absolute; bottom:28px; right:28px;
+  opacity:0; transform:translateX(-6px);
+  transition:opacity .3s, transform .3s;
+  color:var(--accent-2); font-size:1.1rem;
+}
+.srv-card:hover .srv-arrow { opacity:1; transform:translateX(0); }
+
+/* ─── BEFORE / AFTER ─── */
+.results-section { background:var(--canvas); padding:var(--pad-y) var(--pad-x); }
+.results-intro { max-width:560px; margin-bottom:64px; }
+
+.results-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:24px;
+}
+
+.result-card {
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  overflow:hidden;
+  transition:border-color .3s, box-shadow .4s, transform .35s;
+}
+.result-card:hover {
+  border-color:rgba(124,92,191,.3);
+  box-shadow:0 16px 48px rgba(124,92,191,.1);
+  transform:translateY(-2px);
+}
+
+.result-images {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:2px;
+  background:var(--border);
+}
+.result-images img {
+  width:100%;
+  aspect-ratio:1/1;
+  object-fit:cover;
+  display:block;
+}
+
+.result-labels {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:2px;
+  background:var(--border);
+}
+.result-labels span {
+  display:block;
+  text-align:center;
+  padding:10px 0;
+  background:var(--white);
+  font-size:.62rem; letter-spacing:.28em; text-transform:uppercase;
+  color:var(--ink-60); font-weight:500;
+}
+.result-labels span:first-child {
+  color:var(--accent); font-weight:600;
+}
+
+.result-caption {
+  padding: 20px 24px 24px;
+}
+.result-caption h3 {
+  font-size:1.05rem; font-weight:600; color:var(--ink);
+  margin-bottom:6px; letter-spacing:-.01em;
+}
+.result-caption p {
+  font-size:.84rem; line-height:1.9; color:var(--ink-60);
+  font-weight:300; letter-spacing:.01em;
+}
+
+/* ─── GALLERY ─── */
+.gallery-section { background:var(--dark); padding:var(--pad-y) var(--pad-x); }
+.gallery-intro { max-width:560px; margin-bottom:48px; }
+
+.gallery-wrap {
+  position:relative;
+}
+
+.gallery-track {
+  display:flex;
+  gap:20px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;
+  padding:10px 4px 30px;
+  scrollbar-width:thin;
+  scrollbar-color:var(--accent) transparent;
+  cursor:grab;
+}
+.gallery-track:active { cursor:grabbing; }
+.gallery-track::-webkit-scrollbar { height:3px; }
+.gallery-track::-webkit-scrollbar-track { background:transparent; }
+.gallery-track::-webkit-scrollbar-thumb { background:var(--accent); border-radius:4px; }
+
+.gallery-item {
+  flex:0 0 auto;
+  width:clamp(260px,30vw,360px);
+  scroll-snap-align:start;
+  border-radius:var(--r);
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.08);
+  background:rgba(255,255,255,.03);
+  transition:transform .35s, border-color .35s;
+}
+.gallery-item:hover {
+  transform:translateY(-4px);
+  border-color:rgba(124,92,191,.35);
+}
+.gallery-item img {
+  width:100%;
+  aspect-ratio:4/5;
+  object-fit:cover;
+  display:block;
+  filter: brightness(0.95) saturate(0.9);
+  transition:filter .4s;
+}
+.gallery-item:hover img {
+  filter: brightness(1) saturate(1);
+}
+.gallery-item-caption {
+  padding:14px 18px;
+  font-size:.72rem; letter-spacing:.16em; text-transform:uppercase;
+  color:rgba(255,255,255,.45); font-weight:500;
+  border-top:1px solid rgba(255,255,255,.06);
+}
+
+.gallery-hint {
+  margin-top:18px;
+  font-size:.62rem; letter-spacing:.2em; text-transform:uppercase;
+  color:rgba(255,255,255,.22); font-weight:400;
+  display:flex; align-items:center; gap:10px;
+}
+.gallery-hint::before {
+  content:''; width:18px; height:1px; background:rgba(255,255,255,.18);
+}
+
+/* ─── TESTIMONIALS ─── */
+.trust-section { padding:var(--pad-y) var(--pad-x); background:var(--canvas); }
+.trust-header { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:end; margin-bottom:64px; }
+
+.rating-showcase {
+  display:flex; align-items:center; gap:28px;
+}
+.rating-big {
+  font-size:clamp(4rem,8vw,7rem); font-weight:700;
+  color:var(--ink); line-height:1; letter-spacing:-.04em;
+}
+.rating-detail { padding-top:6px; }
+.rating-stars {
+  font-size:1.1rem; color:var(--accent);
+  letter-spacing:4px; margin-bottom:8px;
+}
+.rating-count {
+  font-size:.72rem; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--ink-60); font-weight:400;
+}
+
+.testi-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+.testi-card {
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:clamp(22px,3vw,36px);
+  transition:border-color .3s, box-shadow .4s, transform .35s;
+  position:relative;
+}
+.testi-card:hover {
+  border-color:rgba(124,92,191,.3);
+  box-shadow:0 16px 48px rgba(124,92,191,.1);
+  transform:translateY(-2px);
+}
+.testi-quote {
+  font-size:1.5rem; color:var(--accent-2);
+  margin-bottom:14px; line-height:1;
+  opacity:.5; font-family:Georgia, serif;
+}
+.testi-text {
+  font-size:.88rem; line-height:1.92;
+  color:var(--ink-60); font-weight:300;
+  letter-spacing:.01em; margin-bottom:22px;
+}
+.testi-author {
+  display:flex; align-items:center; gap:12px;
+}
+.testi-avatar {
+  width:36px; height:36px; border-radius:50%;
+  background:linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+  display:flex; align-items:center; justify-content:center;
+  font-size:.72rem; font-weight:600; color:var(--white);
+  flex-shrink:0;
+}
+.testi-name {
+  font-size:.82rem; font-weight:600; color:var(--ink);
+  letter-spacing:.01em; line-height:1.3;
+}
+.testi-service {
+  font-size:.66rem; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--ink-30); font-weight:400; margin-top:2px;
+}
+.testi-stars {
+  position:absolute; top:28px; right:28px;
+  font-size:.6rem; color:var(--accent); letter-spacing:2px;
+}
+
+/* ─── CONTACT ─── */
+.contact-section { background:var(--dark); padding:var(--pad-y) var(--pad-x); }
+.contact-layout {
+  display:grid;
+  grid-template-columns:1fr 1.3fr;
+  gap:80px; align-items:start;
+}
+
+.contact-stack { display:flex; flex-direction:column; }
+.contact-row {
+  display:flex; gap:16px; align-items:flex-start;
+  padding:20px 0; border-bottom:1px solid rgba(255,255,255,.05);
+}
+.contact-row:first-child { border-top:1px solid rgba(255,255,255,.05); }
+.contact-row:last-child { border-bottom:none; }
+
+.c-icon {
+  width:36px; height:36px;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:9px;
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0; margin-top:2px;
+}
+.c-icon svg {
+  width:15px; height:15px;
+  stroke:var(--accent-2); fill:none;
+  stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round;
+}
+.c-body strong {
+  display:block;
+  font-size:.56rem; letter-spacing:.3em; text-transform:uppercase;
+  color:var(--accent-2); font-weight:600; margin-bottom:5px;
+}
+.c-body a, .c-body p {
+  font-size:.9rem; color:rgba(255,255,255,.6);
+  line-height:1.78; font-weight:300; letter-spacing:.01em;
+}
+.c-body a:hover { color:var(--accent-2); }
+
+.social-row {
+  display:flex; gap:8px; margin-top:28px;
+}
+.soc-btn {
+  padding:9px 18px;
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:40px;
+  display:inline-flex; align-items:center; gap:8px;
+  font-size:.62rem; letter-spacing:.14em; text-transform:uppercase;
+  color:rgba(255,255,255,.36); font-weight:500;
+  transition:all .25s;
+}
+.soc-btn:hover { border-color:var(--accent-2); color:var(--accent-2); }
+.soc-btn svg { width:13px; height:13px; fill:currentColor; flex-shrink:0; }
+
+.map-frame {
+  border-radius:var(--r); overflow:hidden;
+  border:1px solid rgba(255,255,255,.06);
+  height:380px;
+}
+.map-frame iframe { width:100%; height:100%; border:none; display:block; }
+
+.book-card {
+  background:var(--white);
+  border-radius:16px; padding:clamp(26px,4vw,44px);
+  border:1px solid var(--border);
+  margin-top:32px;
+}
+.book-card-title {
+  font-size:.6rem; letter-spacing:.34em; text-transform:uppercase;
+  color:var(--accent); font-weight:600; margin-bottom:18px;
+}
+.book-card-btns { display:flex; flex-direction:column; gap:10px; }
+
+.btn-wa {
+  width:100%; padding:14px;
+  background:#25D366; color:var(--white);
+  border:none; border-radius:40px;
+  font-family:var(--ff); font-size:.67rem; letter-spacing:.2em;
+  text-transform:uppercase; font-weight:600;
+  cursor:pointer; transition:all .25s;
+  display:flex; align-items:center; justify-content:center; gap:10px;
+  text-decoration:none;
+}
+.btn-wa:hover { background:#1aaa52; transform:translateY(-2px); box-shadow:0 10px 28px rgba(37,211,102,.28); }
+.btn-wa svg { width:17px; fill:white; }
+
+.btn-call-full {
+  width:100%; padding:13px;
+  background:transparent; color:var(--accent);
+  border:1px solid var(--accent); border-radius:40px;
+  font-family:var(--ff); font-size:.67rem; letter-spacing:.2em;
+  text-transform:uppercase; font-weight:600;
+  cursor:pointer; transition:all .25s;
+  display:flex; align-items:center; justify-content:center; gap:9px;
+  text-decoration:none;
+}
+.btn-call-full:hover { background:var(--accent); color:var(--white); }
+.btn-call-full svg { width:14px; height:14px; stroke:currentColor; fill:none; stroke-width:2; }
+
+/* ─── FOOTER ─── */
+footer {
+  background:#080c10;
+  padding:clamp(48px,7vw,80px) var(--pad-x) clamp(24px,4vw,40px);
+}
+.footer-grid {
+  display:grid;
+  grid-template-columns:1.6fr 1fr 1fr;
+  gap:60px;
+  padding-bottom:44px;
+  border-bottom:1px solid rgba(255,255,255,.05);
+}
+.footer-brand {
+  font-size:1rem; font-weight:700; color:var(--white);
+  letter-spacing:.2em; text-transform:uppercase; margin-bottom:12px;
+}
+.footer-tagline {
+  font-size:.62rem; letter-spacing:.26em; text-transform:uppercase;
+  color:var(--accent-2); font-weight:500; margin-bottom:14px;
+}
+.footer-desc {
+  font-size:.84rem; line-height:1.95;
+  color:rgba(255,255,255,.24); font-weight:300;
+  max-width:270px; margin-bottom:24px; letter-spacing:.012em;
+}
+.footer-socials { display:flex; gap:8px; }
+.soc {
+  width:32px; height:32px;
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:7px;
+  display:flex; align-items:center; justify-content:center;
+  color:rgba(255,255,255,.26); transition:all .2s;
+}
+.soc svg { width:13px; height:13px; fill:currentColor; }
+.soc:hover { border-color:var(--accent-2); color:var(--accent-2); }
+
+.footer-col-title {
+  font-size:.56rem; letter-spacing:.3em; text-transform:uppercase;
+  color:var(--accent-2); font-weight:600; margin-bottom:18px;
+}
+.footer-col ul { list-style:none; display:flex; flex-direction:column; gap:10px; }
+.footer-col ul li a {
+  font-size:.85rem; color:rgba(255,255,255,.24);
+  font-weight:300; transition:color .2s; letter-spacing:.01em;
+}
+.footer-col ul li a:hover { color:rgba(255,255,255,.65); }
+
+.footer-bottom {
+  display:flex; justify-content:space-between; align-items:center;
+  padding-top:26px;
+  font-size:.62rem; letter-spacing:.14em; text-transform:uppercase;
+  color:rgba(255,255,255,.11); font-weight:400;
+  flex-wrap:wrap; gap:8px;
+}
+
+/* ─── WA FLOAT ─── */
+.wa-float {
+  position:fixed; bottom:22px; right:22px; z-index:400;
+  width:50px; height:50px;
+  background:#25D366; border-radius:13px;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 6px 22px rgba(37,211,102,.3);
+  transition:transform .3s cubic-bezier(.23,1,.32,1), box-shadow .3s;
+}
+.wa-float:hover { transform:translateY(-3px) scale(1.04); box-shadow:0 14px 32px rgba(37,211,102,.38); }
+.wa-float svg { width:22px; fill:white; }
+
+/* ─── SCROLL REVEAL ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── MOBILE RESPONSIVE ─── */
+@media (max-width:1024px) {
+  .services-grid { grid-template-columns:repeat(2,1fr); }
+  .testi-grid { grid-template-columns:repeat(2,1fr); }
+  .results-grid { grid-template-columns:1fr; }
+}
+
+@media (max-width:768px) {
+  .hero-pills  { display:none; }
+  .hero-line   { display:none; }
+  .hero-rating { display:none; }
+  .hero-img-skin { display:none; }
+  .hero-img-upload {
+    width:clamp(130px,42vw,190px);
+    height:clamp(85px,27vw,125px);
+    top:72px;
+    opacity:.65;
+  }
+  .hero-img-dental {
+    right:0; top:auto; bottom:0;
+    width:55vw; height:45vw;
+    border-radius:40px 40px 0 0;
+    opacity:.35;
+  }
+  .stats-bar {
+    grid-template-columns:1fr 1fr;
+    padding:40px var(--pad-x);
+  }
+  .stat { border-right:none; border-bottom:1px solid rgba(255,255,255,.05); padding:20px 0; }
+  .stat:nth-child(3),.stat:nth-child(4) { border-bottom:none; padding-bottom:0; }
+  .stat:nth-child(1),.stat:nth-child(2) { padding-top:0; }
+  .stat:nth-child(odd)  { border-right:1px solid rgba(255,255,255,.05); padding-right:20px; }
+  .stat:nth-child(even) { padding-left:20px; }
+  .stat:first-child { padding-left:0; }
+  .about-layout { grid-template-columns:1fr; gap:40px; }
+  .why-grid { grid-template-columns:1fr; }
+  .services-grid { grid-template-columns:1fr; }
+  .testi-grid { grid-template-columns:1fr; }
+  .trust-header { grid-template-columns:1fr; gap:28px; }
+  .contact-layout { grid-template-columns:1fr; gap:44px; }
+  .map-frame { height:260px; }
+  .footer-grid { grid-template-columns:1fr; gap:32px; }
+  .footer-bottom { flex-direction:column; text-align:center; }
+  .nav-call { display:none; }
+  .social-row { flex-wrap:wrap; }
+  .rating-showcase { gap:18px; }
+  .results-grid { grid-template-columns:1fr; }
+}
+
+@media (max-width:480px) {
+  .hero-h1 { font-size:clamp(2rem,9vw,2.8rem); }
+  .about-layout, .why-grid { gap:24px; }
+  .gallery-item { width:260px; }
+}
+
+/* ─── REDUCED MOTION ─── */
+@media (prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    animation-duration:.01ms !important;
+    transition-duration:.01ms !important;
+  }
+  .reveal { opacity:1; transform:none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">
+    <img src="https://i.ibb.co/xqrcqqzH/IMG-20260523-WA0006.jpg" alt="Shree Shyam Aesthetic Care Logo">
+    <div class="nav-logo-text">
+      <span class="nav-logo-name">Shree Shyam</span>
+      <span class="nav-logo-tagline">Aesthetic Care</span>
+    </div>
+  </a>
+  <div class="nav-right">
+    <a href="tel:+918827559189" class="nav-call">+91 88275 59189</a>
+    <a href="https://wa.me/918827559189?text=Hi!%20I%27d%20like%20to%20book%20an%20appointment%20at%20Shree%20Shyam%20Aesthetic%20Care." target="_blank" class="nav-book">Book Appointment</a>
+  </div>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-orb"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-line"></div>
+
+  <!-- uploaded hair+skin treatment image -->
+  <div class="hero-img-upload">
+    <img src="https://i.ibb.co/y1FZR5P/IMG-20260526-WA0004.jpg" alt="Hair and Skin Treatments">
+  </div>
+
+  <!-- old floating clinic images -->
+  <div class="hero-img-dental">
+    <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=900&q=85" alt="Premium dental care" loading="eager">
+  </div>
+  <div class="hero-img-skin">
+    <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&q=85" alt="Advanced skin treatment" loading="eager">
+  </div>
+
+  <div class="hero-pills">
+    <div class="hero-pill"><span class="pill-dot"></span>Cosmetic Dentistry</div>
+    <div class="hero-pill"><span class="pill-dot"></span>Skin Aesthetics</div>
+    <div class="hero-pill"><span class="pill-dot"></span>Hair Restoration</div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow"><span id="typedText"></span></div>
+
+    <h1 class="hero-h1">
+      Complete <em>Dental,</em><br>
+      Skin &amp; Hair<br>
+      Care in Indore
+    </h1>
+
+    <p class="hero-tagline">Where we maintain &amp; upgrade the <em>&ldquo;Art of Smile &amp; Beauty&rdquo;</em></p>
+
+    <p class="hero-sub" id="heroSub">
+      Advanced Cosmetic Dentistry, Skin &amp; Hair Treatments under one roof — delivered with precision, care, and a luxury clinic experience.
+    </p>
+
+    <div class="hero-cta">
+      <a href="https://wa.me/918827559189?text=Hi!%20I%27d%20like%20to%20book%20an%20appointment." target="_blank" class="btn-primary">
+        <svg width="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.999 0C5.373 0 0 5.373 0 11.999c0 2.117.554 4.099 1.524 5.818L0 24l6.338-1.499A11.948 11.948 0 0012 24c6.626 0 12-5.373 12-11.999 0-6.627-5.374-12.001-12-12.001zm0 21.818a9.823 9.823 0 01-5.007-1.371l-.358-.213-3.766.89.934-3.67-.232-.375A9.797 9.797 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182c5.43 0 9.818 4.388 9.818 9.818 0 5.43-4.388 9.818-9.819 9.818z"/></svg>
+        Book via WhatsApp
+      </a>
+      <a href="tel:+918827559189" class="btn-ghost">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        Call Now
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-rating">
+    <div class="hero-rating-num">4.9</div>
+    <div class="hero-rating-stars">★★★★★</div>
+    <div class="hero-rating-sub">72 Reviews</div>
+  </div>
+</section>
+
+<!-- ─── MARQUEE STRIP ─── -->
+<div class="marquee-strip">
+  <div class="marquee-track" aria-hidden="true">
+    <span class="marquee-item">Smile Designing<span class="m-sep"></span></span>
+    <span class="marquee-item">Dental Implants<span class="m-sep"></span></span>
+    <span class="marquee-item">Laser Hair Removal<span class="m-sep"></span></span>
+    <span class="marquee-item">PRP Treatment<span class="m-sep"></span></span>
+    <span class="marquee-item">Acne Treatment<span class="m-sep"></span></span>
+    <span class="marquee-item">Hair Restoration<span class="m-sep"></span></span>
+    <span class="marquee-item">Teeth Whitening<span class="m-sep"></span></span>
+    <span class="marquee-item">Skin Aesthetics<span class="m-sep"></span></span>
+    <span class="marquee-item">Smile Designing<span class="m-sep"></span></span>
+    <span class="marquee-item">Dental Implants<span class="m-sep"></span></span>
+    <span class="marquee-item">Laser Hair Removal<span class="m-sep"></span></span>
+    <span class="marquee-item">PRP Treatment<span class="m-sep"></span></span>
+    <span class="marquee-item">Acne Treatment<span class="m-sep"></span></span>
+    <span class="marquee-item">Hair Restoration<span class="m-sep"></span></span>
+    <span class="marquee-item">Teeth Whitening<span class="m-sep"></span></span>
+    <span class="marquee-item">Skin Aesthetics<span class="m-sep"></span></span>
+  </div>
+</div>
+
+<!-- ─── STATS BAR ─── -->
+<div class="stats-bar">
+  <div class="stat">
+    <span class="stat-n"><span data-count="4.9">4.9</span><span class="star">★</span></span>
+    <div class="stat-l">Google Rating</div>
+  </div>
+  <div class="stat">
+    <span class="stat-n"><span data-count="11">0</span>+</span>
+    <div class="stat-l">Years of Experience</div>
+  </div>
+  <div class="stat">
+    <span class="stat-n"><span data-count="20">0</span>+</span>
+    <div class="stat-l">Services Offered</div>
+  </div>
+  <div class="stat">
+    <span class="stat-n">3<span class="star"> in 1</span></span>
+    <div class="stat-l">Dental · Skin · Hair</div>
+  </div>
+</div>
+
+<!-- ─── ABOUT ─── -->
+<section class="section section-alt" id="about">
+  <div class="about-layout">
+    <div class="about-media reveal">
+      <img src="https://i.ibb.co/4Z8PvDCX/IMG-20260523-WA0010.jpg" alt="Dr. Aanchal Agrawal — Shree Shyam Aesthetic Care" loading="lazy">
+      <div class="about-badge">
+        <div class="about-badge-n" style="font-size:1rem;">🇩🇪</div>
+        <div class="about-badge-l">Germany Certified</div>
+      </div>
+    </div>
+    <div class="about-content">
+      <div class="reveal"><span class="label-tag">About the Clinic</span></div>
+      <div class="reveal">
+        <h2 class="heading-xl">Welcome to <br>Shree Shyam<br>Aesthetic Care</h2>
+      </div>
+      <div class="reveal">
+        <p class="body-text" style="margin-top:14px">At Shree Shyam Aesthetic Care, we combine advanced dental expertise, modern skin aesthetics, and the latest hair restoration treatments to help you look and feel your best.</p>
+        <p class="body-text" style="margin-top:14px">Located in the heart of Indore near Patnipura Square, we are committed to delivering safe, personalized, and result-driven care — with a premium clinic experience that exceeds expectations.</p>
+      </div>
+
+      <div class="reveal doctor-card">
+        <img src="https://i.ibb.co/4Z8PvDCX/IMG-20260523-WA0010.jpg" alt="Dr. Aanchal Agrawal">
+        <div class="doctor-info">
+          <strong>Dr. Aanchal Agrawal</strong>
+          <span>Lead Aesthetic Physician & Dental Surgeon</span>
+        </div>
+      </div>
+
+      <div class="reveal" style="margin-top:38px">
+        <a href="https://wa.me/918827559189?text=Hi!%20I%27d%20like%20to%20book%20an%20appointment." target="_blank" class="btn-primary">Book Appointment</a>
+      </div>
+
+      <div class="reveal" style="margin-top:44px">
+        <div class="label-tag">Clinic Timings</div>
+        <div class="timing-list">
+          <div class="timing-row">
+            <span class="timing-day"><span class="timing-dot"></span>Monday – Friday</span>
+            <span class="timing-time">10:30–3:00 · 5:00–9:00</span>
+          </div>
+          <div class="timing-row">
+            <span class="timing-day"><span class="timing-dot"></span>Saturday</span>
+            <span class="timing-time">10:30–3:00 · 5:00–9:00</span>
+          </div>
+          <div class="timing-row">
+            <span class="timing-day"><span class="timing-dot"></span>Sunday</span>
+            <span class="timing-time">10:30–2:00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── WHY CHOOSE US ─── -->
+<section class="section" id="why">
+  <div class="why-intro">
+    <div class="reveal"><span class="label-tag">Why Choose Us</span></div>
+    <div class="reveal"><h2 class="heading-xl">Care That <br>Stands Apart</h2></div>
+    <div class="reveal"><p class="body-text" style="margin-top:12px">Every detail at Shree Shyam Aesthetic Care is designed around your experience — from the technology we use to the way we listen.</p></div>
+  </div>
+
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">
+        <svg viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg>
+      </div>
+      <div class="why-text">
+        <h3>Advanced Technology</h3>
+        <p>State-of-the-art dental chairs, laser equipment, and skin devices — tools that enable precise, comfortable, and effective treatments.</p>
+      </div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <div class="why-text">
+        <h3>Expert Cosmetic Care</h3>
+        <p>Specialized professionals in cosmetic dentistry, dermatology, and trichology — delivering high-standard aesthetic outcomes every time.</p>
+      </div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">
+        <svg viewBox="0 0 24 24"><path d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+      </div>
+      <div class="why-text">
+        <h3>Personalized Treatment Plans</h3>
+        <p>No generic protocols. Your treatment is mapped around your specific condition, goals, and timeline — from consultation to aftercare.</p>
+      </div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+      </div>
+      <div class="why-text">
+        <h3>Trusted by 70+ Clients</h3>
+        <p>A 4.9-star Google rating backed by 72 verified reviews — real results, real people, real trust built one treatment at a time.</p>
+      </div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+      </div>
+      <div class="why-text">
+        <h3>Premium Clinic Experience</h3>
+        <p>A serene, meticulously maintained environment that feels nothing like a conventional clinic — designed for comfort and confidence.</p>
+      </div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">
+        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      </div>
+      <div class="why-text">
+        <h3>Central Indore Location</h3>
+        <p>Near Patnipura Square, Nehru Nagar — easily accessible from all parts of Indore with convenient parking and no navigation stress.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SERVICES ─── -->
+<section class="services-section" id="services">
+  <div class="services-intro">
+    <div class="reveal"><span class="label-tag white">Our Services</span></div>
+    <div class="reveal"><h2 class="heading-xl white">Complete <br>Aesthetic <br>Treatments</h2></div>
+    <div class="reveal"><p class="body-text white" style="margin-top:12px">From a perfect smile to flawless skin and confident hair — every treatment under one premium roof.</p></div>
+  </div>
+
+  <div class="services-grid">
+    <div class="srv-card reveal">
+      <div class="srv-category">Cosmetic Dentistry</div>
+      <div class="srv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C9 2 7 4 7 7c0 1.5.5 3 1 4.5L9 21h6l1-9.5c.5-1.5 1-3 1-4.5 0-3-2-5-5-5z"/><path d="M9 7c0-1.7 1.3-3 3-3s3 1.3 3 3"/></svg></div>
+      <div class="srv-name">Dental Implants</div>
+      <div class="srv-desc">Permanent, natural-looking tooth replacement using titanium implants — restored function and a complete smile.</div>
+      <div class="srv-arrow">→</div>
+    </div>
+
+    <div class="srv-card reveal">
+      <div class="srv-category">Cosmetic Dentistry</div>
+      <div class="srv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></svg></div>
+      <div class="srv-name">Smile Designing</div>
+      <div class="srv-desc">Comprehensive smile makeovers combining veneers, alignment, whitening, and contouring for your ideal smile.</div>
+      <div class="srv-arrow">→</div>
+    </div>
+
+    <div class="srv-card reveal">
+      <div class="srv-category">Cosmetic Dentistry</div>
+      <div class="srv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6L12 2z"/></svg></div>
+      <div class="srv-name">Teeth Whitening</div>
+      <div class="srv-desc">Professional-grade whitening treatments that visibly brighten your smile by multiple shades — safe and lasting results.</div>
+      <div class="srv-arrow">→</div>
+    </div>
+
+    <div class="srv-card reveal">
+      <div class="srv-category">Skin Treatments</div>
+      <div class="srv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="5"/><path d="M12 13c-4.4 0-8 2-8 4.5V20h16v-2.5c0-2.5-3.6-4.5-8-4.5z"/><path d="M10 7h.01M14 7h.01"/></svg></div>
+      <div class="srv-name">Acne Treatment</div>
+      <div class="srv-desc">Targeted clinical protocols combining peels, lasers, and topicals to clear active acne and minimize scarring long-term.</div>
+      <div class="srv-arrow">→</div>
+    </div>
+
+    <div class="srv-card reveal">
+      <div class="srv-category">Skin Treatments</div>
+      <div class="srv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/><line x1="19" y1="5" x2="21" y2="3"/><line x1="19" y1="9" x2="22" y2="9"/><line x1="15" y1="5" x2="15" y2="2"/></svg></div>
+      <div class="srv-name">Laser Hair Removal</div>
+      <div class="srv-desc">Advanced laser technology for permanent reduction of unwanted hair — smooth, confidence-boosting results with minimal sessions.</div>
+      <div class="srv-arrow">→</div>
+    </div>
+
+    <div class="srv-card reveal">
+      <div class="srv-category">Aesthetic Procedures</div>
+      <div class="srv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 4l5 5-10 10-5-5L15 4z"/><path d="M2 22l4-4"/><line x1="20" y1="2" x2="22" y2="4"/><line x1="18" y1="2" x2="18" y2="4"/><line x1="20" y1="4" x2="22" y2="4"/></svg></div>
+      <div class="srv-name">Aesthetic Procedures</div>
+      <div class="srv-desc">A curated menu of aesthetic enhancements — tailored to your skin's needs and your aesthetic vision.</div>
+      <div class="srv-arrow">→</div>
+    </div>
+
+    <div class="srv-card reveal">
+      <div class="srv-category">Hair Treatments</div>
+      <div class="srv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22c-4 0-7-2.5-7-7 0-2 .8-3.8 2-5 .5 2 2 3.5 4 4-.5-1.5-.5-3 .5-4.5C12.5 8 14 6.5 14 4c1.5 1 2.5 2.8 2.5 5 1-1 1.5-2.5 1.5-4 1.5 1.5 2 3.5 2 5.5 0 4-3 7.5-8 7.5z"/></svg></div>
+      <div class="srv-name">Hair Restoration</div>
+      <div class="srv-desc">Clinical hair restoration programs addressing thinning, alopecia, and pattern baldness with modern medical solutions.</div>
+      <div class="srv-arrow">→</div>
+    </div>
+
+    <div class="srv-card reveal">
+      <div class="srv-category">Hair Treatments</div>
+      <div class="srv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l6 8.5a7 7 0 11-12 0L12 2z"/><path d="M9 15h6"/></svg></div>
+      <div class="srv-name">PRP Treatment</div>
+      <div class="srv-desc">Platelet-Rich Plasma therapy for both scalp rejuvenation and skin revitalization — harnessing your body's natural healing power.</div>
+      <div class="srv-arrow">→</div>
+    </div>
+
+    <div class="srv-card reveal" style="background:var(--glass-bg); border-color:var(--glass-border); display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:16px;">
+      <div class="label-tag white" style="margin-bottom:0">All Treatments</div>
+      <div style="font-size:1.5rem; font-weight:700; color:var(--white); line-height:1.2; letter-spacing:-.02em">Not sure where<br>to start?</div>
+      <p style="font-size:.84rem; line-height:1.9; color:rgba(255,255,255,.36); font-weight:300; letter-spacing:.01em;">Book a free consultation and we'll create the right treatment plan for you.</p>
+      <a href="https://wa.me/918827559189?text=Hi!%20I%27d%20like%20a%20free%20consultation." target="_blank" class="btn-primary" style="margin-top:4px; font-size:.6rem;">
+        Free Consultation
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── BEFORE / AFTER RESULTS ─── -->
+<section class="results-section" id="results">
+  <div class="results-intro">
+    <div class="reveal"><span class="label-tag">Real Results</span></div>
+    <div class="reveal"><h2 class="heading-xl">Before &amp; After<br>Transformations</h2></div>
+    <div class="reveal"><p class="body-text" style="margin-top:12px">Documented outcomes from real treatments at our clinic. Every result reflects our commitment to precision and care.</p></div>
+  </div>
+
+  <div class="results-grid">
+    <div class="result-card reveal">
+      <div class="result-images">
+        <img src="https://i.ibb.co/XfLT2xjb/before-1.jpg" alt="Before acne treatment">
+        <img src="https://i.ibb.co/TMPrrnsc/after2.jpg" alt="After acne treatment">
+      </div>
+      <div class="result-labels">
+        <span>Before</span>
+        <span>After</span>
+      </div>
+      <div class="result-caption">
+        <h3>Acne &amp; Pigmentation Treatment</h3>
+        <p>Significant improvement in skin texture and clarity after a personalized clinical skin protocol.</p>
+      </div>
+    </div>
+
+    <div class="result-card reveal">
+      <div class="result-images">
+        <img src="https://i.ibb.co/VWnR649B/IMG-20260526-WA0005.jpg" alt="Before hair restoration treatment">
+        <img src="https://i.ibb.co/chPjNnwD/IMG-20260526-WA0005.jpg" alt="After hair restoration treatment">
+      </div>
+      <div class="result-labels">
+        <span>Before</span>
+        <span>After</span>
+      </div>
+      <div class="result-caption">
+        <h3>Hair Restoration Treatment</h3>
+        <p>Visible hair regrowth and scalp health improvement after a targeted hair restoration protocol tailored to individual needs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── HORIZONTAL GALLERY ─── -->
+<section class="gallery-section" id="gallery">
+  <div class="gallery-intro">
+    <div class="reveal"><span class="label-tag white">Clinic Gallery</span></div>
+    <div class="reveal"><h2 class="heading-xl white">Treatment<br>Gallery</h2></div>
+    <div class="reveal"><p class="body-text white" style="margin-top:12px">Browse through our case studies, dental restorations, and skin transformations. Drag to explore.</p></div>
+  </div>
+
+  <div class="gallery-wrap reveal">
+    <div class="gallery-track" id="galleryTrack">
+      <div class="gallery-item">
+        <img src="https://i.ibb.co/sdSP0Tm9/IMG-20260526-WA0007.jpg" alt="Gallery 1">
+      </div>
+      <div class="gallery-item">
+        <img src="https://i.ibb.co/0j3KcKxk/IMG-20260526-WA0008.jpg" alt="Gallery 2">
+      </div>
+      <div class="gallery-item">
+        <img src="https://i.ibb.co/Z6sHNgnr/IMG-20260526-WA0009.jpg" alt="Gallery 3">
+      </div>
+      <div class="gallery-item">
+        <img src="https://i.ibb.co/wFhQjDxq/Screenshot-20260402-172502.jpg" alt="Gallery 4">
+      </div>
+      <div class="gallery-item">
+        <img src="https://i.ibb.co/bg559t6M/Screenshot-20260402-171414.jpg" alt="Gallery 5">
+      </div>
+      <div class="gallery-item">
+        <img src="https://i.ibb.co/d0kXcqHf/Screenshot-20260402-172121.jpg" alt="Gallery 6">
+      </div>
+      <div class="gallery-item">
+        <img src="https://i.ibb.co/SDgTMkcs/IMG-20260523-WA0007.jpg" alt="Gallery 7">
+      </div>
+    </div>
+    <div class="gallery-hint">Drag or scroll to explore</div>
+  </div>
+</section>
+
+<!-- ─── TESTIMONIALS ─── -->
+<section class="trust-section" id="reviews">
+  <div class="trust-header">
+    <div>
+      <div class="reveal"><span class="label-tag">Patient Reviews</span></div>
+      <div class="reveal"><h2 class="heading-xl">Real Results,<br>Real Stories</h2></div>
+    </div>
+    <div class="reveal">
+      <div class="rating-showcase">
+        <div class="rating-big">4.9</div>
+        <div class="rating-detail">
+          <div class="rating-stars">★★★★★</div>
+          <div class="rating-count">72 Google Reviews</div>
+          <p style="margin-top:10px; font-size:.82rem; color:var(--ink-60); font-weight:300; letter-spacing:.01em; line-height:1.7; max-width:240px;">Consistently rated the top aesthetic clinic in Indore's Nehru Nagar area.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-quote">"</div>
+      <p class="testi-text">The smile designing treatment has completely transformed my confidence. The team was thorough, gentle, and the results exceeded what I expected. Highly recommend.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">PR</div>
+        <div>
+          <div class="testi-name">Priya R.</div>
+          <div class="testi-service">Smile Designing</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Exceptional PRP treatment for hair loss. Visible results within a few sessions. The clinic is immaculate and the doctor is very knowledgeable and patient.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">AK</div>
+        <div>
+          <div class="testi-name">Amit K.</div>
+          <div class="testi-service">PRP · Hair</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Best clinic in Indore for skin treatment. My acne has cleared significantly after their personalized plan. The premium environment makes every visit pleasant.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">SJ</div>
+        <div>
+          <div class="testi-name">Sneha J.</div>
+          <div class="testi-service">Acne Treatment</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Got dental implants done here — painless procedure, professional team, and results that look completely natural. Worth every rupee.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">RV</div>
+        <div>
+          <div class="testi-name">Rahul V.</div>
+          <div class="testi-service">Dental Implants</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Laser hair removal sessions have been smooth and effective. Very professional staff, comfortable setting, and I can already see dramatic reduction after 3 sessions.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">NM</div>
+        <div>
+          <div class="testi-name">Nisha M.</div>
+          <div class="testi-service">Laser Hair Removal</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Teeth whitening results in one session were remarkable. The clinic feels luxurious, the doctor explains everything clearly. Already recommended to 3 friends.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">DP</div>
+        <div>
+          <div class="testi-name">Deepak P.</div>
+          <div class="testi-service">Teeth Whitening</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section class="contact-section" id="contact">
+  <div class="contact-layout">
+    <div>
+      <div class="reveal"><span class="label-tag white">Find Us</span></div>
+      <div class="reveal"><h2 class="heading-xl white">Visit Our <br>Clinic</h2></div>
+      <div class="reveal" style="margin-top:36px">
+        <div class="contact-stack">
+          <div class="contact-row">
+            <div class="c-icon">
+              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div class="c-body">
+              <strong>Address</strong>
+              <p>Electronic Market, 23, near Patnipura Square,<br>opposite Pooja Appliances, Nehru Nagar,<br>Indore, Madhya Pradesh 452011</p>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="c-icon">
+              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            </div>
+            <div class="c-body">
+              <strong>Phone / WhatsApp</strong>
+              <a href="tel:+918827559189">+91 88275 59189</a>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="c-icon">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="c-body">
+              <strong>Clinic Hours</strong>
+              <p>Mon–Sat: 10:30–3:00 PM · 5:00–9:00 PM<br>Sunday: 10:30 AM–2:00 PM</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="social-row" style="margin-top:24px">
+          <a href="https://wa.me/918827559189" target="_blank" class="soc-btn">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.117.554 4.099 1.524 5.818L0 24l6.338-1.499A11.948 11.948 0 0012 24c6.626 0 12-5.373 12-12S18.626 0 12 0z"/></svg>
+            WhatsApp
+          </a>
+          <a href="https://www.google.com/maps/search/Shree+Shyam+Aesthetic+Care+Indore" target="_blank" class="soc-btn">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Google Maps
+          </a>
+          <a href="https://instagram.com" target="_blank" class="soc-btn">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            Instagram
+          </a>
+          <a href="https://facebook.com" target="_blank" class="soc-btn">
+            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+            Facebook
+          </a>
+        </div>
+
+        <div class="book-card reveal">
+          <div class="book-card-title">Book Your Appointment</div>
+          <div class="book-card-btns">
+            <a href="https://wa.me/918827559189?text=Hi!%20I%27d%20like%20to%20book%20an%20appointment%20at%20Shree%20Shyam%20Aesthetic%20Care." target="_blank" class="btn-wa">
+              <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.117.554 4.099 1.524 5.818L0 24l6.338-1.499A11.948 11.948 0 0012 24c6.626 0 12-5.373 12-12S18.626 0 12 0z"/></svg>
+              Book via WhatsApp
+            </a>
+            <a href="tel:+918827559189" class="btn-call-full">
+              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+              Call +91 88275 59189
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top:72px">
+      <div class="map-frame">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3679.8!2d75.8814!3d22.7196!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3962fd0fd7c98f6b%3A0x0!2sShree+Shyam+Aesthetic+Care%2C+Nehru+Nagar%2C+Indore!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Shree Shyam Aesthetic Care location map">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">Shree Shyam Aesthetic Care</div>
+      <div class="footer-tagline">Dental · Skin · Hair</div>
+      <p class="footer-desc">Premium aesthetic clinic in Nehru Nagar, Indore. Delivering advanced cosmetic dentistry, skin treatments, and hair restoration with a luxury clinic experience.</p>
+      <div class="footer-socials">
+        <a href="https://wa.me/918827559189" target="_blank" class="soc" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.117.554 4.099 1.524 5.818L0 24l6.338-1.499A11.948 11.948 0 0012 24c6.626 0 12-5.373 12-12S18.626 0 12 0z"/></svg>
+        </a>
+        <a href="https://instagram.com" target="_blank" class="soc" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="currentColor" stroke-width="2"/></svg>
+        </a>
+        <a href="https://facebook.com" target="_blank" class="soc" aria-label="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <div class="footer-col-title">Services</div>
+      <ul>
+        <li><a href="#services">Dental Implants</a></li>
+        <li><a href="#services">Smile Designing</a></li>
+        <li><a href="#services">Teeth Whitening</a></li>
+        <li><a href="#services">Laser Hair Removal</a></li>
+        <li><a href="#services">Hair Restoration</a></li>
+        <li><a href="#services">PRP Treatment</a></li>
+        <li><a href="#services">Acne Treatment</a></li>
+        <li><a href="#services">Aesthetic Procedures</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <div class="footer-col-title">Clinic</div>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#why">Why Choose Us</a></li>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Contact & Location</a></li>
+      </ul>
+      <div style="margin-top:30px">
+        <div class="footer-col-title">Timings</div>
+        <p style="font-size:.82rem; color:rgba(255,255,255,.24); font-weight:300; line-height:2; letter-spacing:.01em;">
+          Mon–Sat: 10:30–3:00 · 5:00–9:00<br>
+          Sunday: 10:30 AM–2:00 PM
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2025 Shree Shyam Aesthetic Care · Indore</span>
+    <span>Electronic Market, Nehru Nagar, Indore 452011</span>
+  </div>
+</footer>
+
+<!-- ─── WHATSAPP FLOAT ─── -->
+<a href="https://wa.me/918827559189?text=Hi!%20I%27d%20like%20to%20book%20an%20appointment." target="_blank" class="wa-float" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.117.554 4.099 1.524 5.818L0 24l6.338-1.499A11.948 11.948 0 0012 24c6.626 0 12-5.373 12-12S18.626 0 12 0z"/></svg>
+</a>
+
+<script>
+/* ── TYPEWRITER ── */
+const phrases = ['Dental · Skin · Hair', "Indore\'s Premium Clinic", 'Complete Aesthetic Care'];
+let pi = 0, ci = 0, deleting = false;
+const typed = document.getElementById('typedText');
+if (typed) {
+  function typeWriter() {
+    const cur = phrases[pi];
+    if (!deleting) {
+      typed.textContent = cur.slice(0, ++ci);
+      if (ci === cur.length) { deleting = true; setTimeout(typeWriter, 2400); return; }
+    } else {
+      typed.textContent = cur.slice(0, --ci);
+      if (ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; setTimeout(typeWriter, 320); return; }
+    }
+    setTimeout(typeWriter, deleting ? 38 : 70);
+  }
+  setTimeout(typeWriter, 800);
+}
+
+/* ── NAV SCROLL ── */
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+}, { passive:true });
+
+/* ── SIMPLE SCROLL REVEAL ── */
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      revealObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+/* ── COUNTER ANIMATION ── */
+function animCount(el) {
+  const target = parseFloat(el.dataset.count);
+  const isFloat = String(target).includes('.');
+  const dur = 1800, steps = dur / 16;
+  let frame = 0;
+  const t = setInterval(() => {
+    frame++;
+    const eased = 1 - Math.pow(1 - frame/steps, 3);
+    const val = target * eased;
+    if (frame >= steps) { el.textContent = isFloat ? target.toFixed(1) : target; clearInterval(t); return; }
+    el.textContent = isFloat ? val.toFixed(1) : Math.floor(val);
+  }, 16);
+}
+const cObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { animCount(e.target); cObs.unobserve(e.target); } });
+}, { threshold:.5 });
+document.querySelectorAll('[data-count]').forEach(el => cObs.observe(el));
+
+/* ── GALLERY DRAG SCROLL ── */
+const track = document.getElementById('galleryTrack');
+if (track) {
+  let isDown = false, startX, scrollLeft;
+  track.addEventListener('mousedown', (e) => {
+    isDown = true; track.classList.add('active'); startX = e.pageX - track.offsetLeft; scrollLeft = track.scrollLeft;
+  });
+  track.addEventListener('mouseleave', () => { isDown = false; track.classList.remove('active'); });
+  track.addEventListener('mouseup', () => { isDown = false; track.classList.remove('active'); });
+  track.addEventListener('mousemove', (e) => {
+    if (!isDown) return; e.preventDefault();
+    const x = e.pageX - track.offsetLeft;
+    const walk = (x - startX) * 1.4;
+    track.scrollLeft = scrollLeft - walk;
+  });
+}
+
+/* ── SMOOTH ANCHOR SCROLL ── */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) { e.preventDefault(); target.scrollIntoView({ behavior:'smooth', block:'start' }); window.scrollBy(0, -80); }
+  });
+});
+</script>
+</body>
+</html>
